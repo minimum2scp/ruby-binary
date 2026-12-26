@@ -2,7 +2,7 @@
 targets:
 <%
   platforms = %w[sid-amd64 trixie-amd64 bookworm-amd64]
-  versions = %w[3.2.11 3.3.14 3.4.13 4.0.10 4.1.0]
+  versions = %w[3.3.14 3.4.13 4.0.10 4.1.0]
   matrix = platforms.product(versions)
 
   matrix.each do |platform, version|
@@ -32,11 +32,6 @@ targets:
       ruby_configure_opts = '--enable-load-relative'
       install_rust = true
     when '3.3.14'
-      update_rubygems = '4.1.4'
-      install_bundler = false
-      ruby_configure_opts = '--enable-load-relative'
-      install_rust = true
-    when '3.2.11'
       update_rubygems = '4.1.4'
       install_bundler = false
       ruby_configure_opts = '--enable-load-relative'
