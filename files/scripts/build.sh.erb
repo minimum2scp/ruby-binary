@@ -81,6 +81,9 @@ else
 fi
 <% end -%>
 
+## prevent git from finding the rbenv repository from the ruby source directory (ruby 4.1+ tool/lastrev)
+export GIT_CEILING_DIRECTORIES=/opt/rbenv/sources
+
 ## build and install ruby
 if [ -d /tmp/patches ]; then
   cat $(sed -e 's@^@/tmp/patches/@' /tmp/patches/series) | rbenv install --patch -k -v <%= build_config[:version] %> | tee <%= build_config[:log][:remote] %>
