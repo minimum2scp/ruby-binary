@@ -83,9 +83,9 @@ fi
 
 ## build and install ruby
 if [ -d /tmp/patches ]; then
-  cat $(sed -e 's@^@/tmp/patches/@' /tmp/patches/series) | rbenv install --patch -k -v <%= build_config[:version] %> | tee <%= build_config[:log][:remote] %>
+  cat $(sed -e 's@^@/tmp/patches/@' /tmp/patches/series) | rbenv install --patch -v <%= build_config[:version] %> | tee <%= build_config[:log][:remote] %>
 else
-  rbenv install -k -v <%= build_config[:version] %> | tee <%= build_config[:log][:remote] %>
+  rbenv install -v <%= build_config[:version] %> | tee <%= build_config[:log][:remote] %>
 fi
 
 ## after build hook
